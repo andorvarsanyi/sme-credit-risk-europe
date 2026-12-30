@@ -1,0 +1,32 @@
+table Sector
+	lineageTag: 9c22ad8c-8bd1-541e-929f-a220cebd74eb
+
+	column 'Sector ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 04e202d5-3ad1-56e7-909a-18f45e2b9c06
+		summarizeBy: none
+		sourceColumn: Sector ID
+
+		annotation SummarizationSetBy = User
+
+	column Sector
+		dataType: string
+		lineageTag: 2e1974cb-f628-5e7b-ad6c-77ee03f07254
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = User
+
+	partition Sector = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\sector.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Sector ID", Int64.Type}, {"Sector", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

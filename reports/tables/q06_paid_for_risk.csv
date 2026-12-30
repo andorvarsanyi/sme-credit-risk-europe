@@ -1,0 +1,15 @@
+name,view,margin_pct,running_cost_pct,loss_pct,profit_pct,profit_m
+A,Grade,1.62,0.8,0.84,-0.02,-0.27
+B,Grade,2.43,0.8,1.27,0.37,4.61
+C,Grade,3.46,0.8,2.05,0.61,5.49
+D,Grade,4.67,0.8,3.02,0.86,3.25
+E,Grade,5.89,0.8,3.65,1.44,1.93
+Agriculture,Sector,2.75,0.8,1.2,0.75,1.42
+Business services,Sector,2.66,0.8,1.24,0.62,4.5
+Construction,Sector,2.64,0.8,2.28,-0.44,-2.79
+Health,Sector,2.6,0.8,0.77,1.03,2.96
+Hospitality,Sector,2.63,0.8,2.04,-0.2,-1.01
+Manufacturing,Sector,2.61,0.8,1.21,0.6,4.46
+Retail,Sector,2.63,0.8,1.27,0.56,4.6
+Transport,Sector,2.66,0.8,1.65,0.21,0.88
+All loans,Total,2.64,0.8,1.49,0.35,15.01

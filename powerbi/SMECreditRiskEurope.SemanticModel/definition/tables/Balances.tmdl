@@ -1,0 +1,109 @@
+table Balances
+	lineageTag: ca874e42-0ed1-51d0-bd83-0f5b7c5d7f9a
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: 80053c38-58c1-530e-b8a9-263a0d5c421f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3317b145-f01d-5053-849a-5a13435b2d26
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Sector ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6d8c42de-65aa-5a0e-a500-30b3ce659210
+		summarizeBy: none
+		sourceColumn: Sector ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Grade ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0eecfe73-13c0-5bbd-afea-bc26c71823e4
+		summarizeBy: none
+		sourceColumn: Grade ID
+
+		annotation SummarizationSetBy = User
+
+	column Security
+		dataType: string
+		isHidden
+		lineageTag: d58cee4b-0c34-5898-b655-ee52c0cadcab
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 9b22c5aa-54f2-562d-99a6-8798479354e4
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = User
+
+	column Loans
+		dataType: int64
+		formatString: 0
+		lineageTag: 26a95a36-5e61-5a1f-a442-983c61526ba9
+		summarizeBy: none
+		sourceColumn: Loans
+
+		annotation SummarizationSetBy = User
+
+	column Balance
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7183e436-6b82-5417-b0b8-875d590dea52
+		summarizeBy: none
+		sourceColumn: Balance
+
+		annotation SummarizationSetBy = User
+
+	column 'Balance x PD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae8bda19-bd8c-5a2d-88aa-3f29554cb302
+		summarizeBy: none
+		sourceColumn: Balance x PD
+
+		annotation SummarizationSetBy = User
+
+	column 'Yearly Margin'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 964502bd-244a-5f54-88d3-64a9b2d29c36
+		summarizeBy: none
+		sourceColumn: Yearly Margin
+
+		annotation SummarizationSetBy = User
+
+	partition Balances = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\balance.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Country ID", Int64.Type}, {"Sector ID", Int64.Type}, {"Grade ID", Int64.Type}, {"Security", type text}, {"Status", type text}, {"Loans", Int64.Type}, {"Balance", type number}, {"Balance x PD", type number}, {"Yearly Margin", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

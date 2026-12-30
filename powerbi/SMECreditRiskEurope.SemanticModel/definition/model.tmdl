@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "Date", "Country", "Sector", "Grade", "Loans", "Balances", "Losses"]
+
+ref table 'Key Measures'
+ref table Date
+ref table Country
+ref table Sector
+ref table Grade
+ref table Security
+ref table Loans
+ref table Balances
+ref table Losses
+ref table Age
+ref table Checked
+ref table Metric
+ref table 'Loss Share'
+ref table Hit
+ref table 'Defaults Factor'
+ref table Scale
+ref table 'Stress Step'
+

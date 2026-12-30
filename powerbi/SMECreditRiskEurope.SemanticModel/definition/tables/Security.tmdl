@@ -1,0 +1,32 @@
+table Security
+	lineageTag: 5427b6e2-9afd-548a-bb46-5f1fb203caa4
+
+	column Security
+		dataType: string
+		lineageTag: 4c3b94b0-7f4a-5faf-b143-48517915c430
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Security]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db794493-d585-5f6a-8756-9741c4a92ccd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition Security = calculated
+		mode: import
+		source =
+				DATATABLE ( "Security", STRING, "Order", INTEGER, {
+				    { "Secured", 0 },
+				    { "Unsecured", 1 }
+				} )
+

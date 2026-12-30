@@ -1,0 +1,32 @@
+table Hit
+	lineageTag: e8afed1e-fe9a-5426-8fbb-06fa5a0c3798
+
+	column Hit
+		dataType: string
+		lineageTag: 149343fc-70b5-5ae7-b193-b1eb7a139c0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hit]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bde86d07-ab1d-53ea-b726-7f92a80b0f3e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition Hit = calculated
+		mode: import
+		source =
+				DATATABLE ( "Hit", STRING, "Order", INTEGER, {
+				    { "All sectors", 0 },
+				    { "Construction and hospitality", 1 }
+				} )
+

@@ -1,0 +1,18 @@
+table Checked
+	lineageTag: d6b951be-0685-5f9c-a526-a0994dafffb9
+
+	column Share
+		dataType: double
+		formatString: 0%
+		lineageTag: c6635b9e-3234-51c0-94c7-1b6fcd170b57
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Share]
+
+		annotation SummarizationSetBy = User
+
+	partition Checked = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 0, 100, 5 ), "Share", [Value] / 100 )
+

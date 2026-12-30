@@ -1,0 +1,20 @@
+view,name,balance_m,share_pct,as_many_equal_groups
+Country,Germany,224.9,23.5,7.3
+Country,France,161.6,16.9,7.3
+Country,Italy,112.6,11.8,7.3
+Country,Switzerland,107.8,11.3,7.3
+Country,Spain,100.8,10.5,7.3
+Country,Netherlands,80.7,8.4,7.3
+Country,Austria,60.0,6.3,7.3
+Country,Poland,44.3,4.6,7.3
+Country,Belgium,39.6,4.1,7.3
+Country,Portugal,25.6,2.7,7.3
+Loan size,Largest 10% of loans,408.4,42.6,
+Sector,Retail,182.6,19.1,7.0
+Sector,Manufacturing,165.6,17.3,7.0
+Sector,Business services,157.0,16.4,7.0
+Sector,Construction,135.9,14.2,7.0
+Sector,Hospitality,109.5,11.4,7.0
+Sector,Transport,93.9,9.8,7.0
+Sector,Health,65.8,6.9,7.0
+Sector,Agriculture,47.5,5.0,7.0

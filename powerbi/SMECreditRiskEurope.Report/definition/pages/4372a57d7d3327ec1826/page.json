@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4372a57d7d3327ec1826",
+  "displayName": "Loan Book",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FC'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FC'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "b358d74ac856317a51d4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "fba983eddd6cbba092af",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "a4eef6a2b7e85e6160c9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "648f27fafd4aad836930",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "0bb9d60d38fc207ebb8a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "66777c157726033638db",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "198390acba2ec26fa150",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "571a9fc62e84638ae034",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "4338d7787920984d3cef",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "a427ef6aa3665cb30d98",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "09575a6efbf6f5433059",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "93a5f59e9da234666be5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "7cd7a98fada890dfe16c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "8aba6d26d8741cdbdb9d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9f7ef0287924f9a85ac3",
+      "target": "33d27e28bd413ebe52ed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "66777c157726033638db",
+      "target": "9f7ef0287924f9a85ac3",
+      "type": "NoFilter"
+    }
+  ]
+}

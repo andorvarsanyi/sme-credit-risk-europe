@@ -1,0 +1,32 @@
+table Grade
+	lineageTag: 69a1b3bd-28a3-5018-8cee-4991477d0e24
+
+	column 'Grade ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ffa8e67c-70ee-5bb9-af92-692198824c7f
+		summarizeBy: none
+		sourceColumn: Grade ID
+
+		annotation SummarizationSetBy = User
+
+	column Grade
+		dataType: string
+		lineageTag: 8d53d0ce-90b9-5196-9ca8-75b028bb0f09
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = User
+
+	partition Grade = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\grade.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Grade ID", Int64.Type}, {"Grade", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,35 @@
+table Metric
+	lineageTag: e8b73dca-5c55-5c6d-b685-e4a085cabd93
+
+	column Metric
+		dataType: string
+		lineageTag: 4ef5b04f-1d78-5851-8d0f-33ecb588dfad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b007635-901b-5904-bbe4-18e77b396e7f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition Metric = calculated
+		mode: import
+		source =
+				DATATABLE ( "Metric", STRING, "Order", INTEGER, {
+				    { "Lent out", 0 },
+				    { "Late loans", 1 },
+				    { "Default rate", 2 },
+				    { "Losses", 3 },
+				    { "Profit", 4 }
+				} )
+

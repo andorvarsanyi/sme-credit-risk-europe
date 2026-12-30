@@ -1,0 +1,254 @@
+table Loans
+	lineageTag: 9013c963-5525-57be-a4bd-a83cb60cb7f0
+
+	column 'Loan ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 18b87fd5-698d-52ac-87e8-552c7e928b30
+		summarizeBy: none
+		sourceColumn: Loan ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Start Quarter'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 290436a8-485e-527a-b000-24d7ff16d916
+		summarizeBy: none
+		sourceColumn: Start Quarter
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 060feb29-d02f-53c4-a0a4-09de2fcad40c
+		summarizeBy: none
+		sourceColumn: Start Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e6fac8d-4c77-5263-a870-490bac0ef975
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Sector ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25856a30-2d5e-5dc2-8aa0-fdf86fa4bece
+		summarizeBy: none
+		sourceColumn: Sector ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Grade ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d44a4d6a-2fc8-5ee2-9af8-5c39bf2224a1
+		summarizeBy: none
+		sourceColumn: Grade ID
+
+		annotation SummarizationSetBy = User
+
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 13abeec9-b5e0-55dc-82ff-95fe3936dc9f
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	column Term
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d4afd29-e16f-5022-bab1-63329952b705
+		summarizeBy: none
+		sourceColumn: Term
+
+		annotation SummarizationSetBy = User
+
+	column 'Interest Rate'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e07cc544-b649-5b53-a5e9-4a0b8862639a
+		summarizeBy: none
+		sourceColumn: Interest Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Margin Rate'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 50cae992-fba3-5d9c-885b-48b5b51d9ef3
+		summarizeBy: none
+		sourceColumn: Margin Rate
+
+		annotation SummarizationSetBy = User
+
+	column Security
+		dataType: string
+		isHidden
+		lineageTag: bc22cdee-37b6-5ed7-b8f3-f18df2552f9a
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = User
+
+	column 'Default Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: d4ddb979-4a7c-53f7-b8b1-e500d68d6208
+		summarizeBy: none
+		sourceColumn: Default Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Months Observed'
+		dataType: int64
+		formatString: 0
+		lineageTag: e6ad32aa-6f08-5d24-aaf9-627360f121a2
+		summarizeBy: none
+		sourceColumn: Months Observed
+
+		annotation SummarizationSetBy = User
+
+	column Defaulted
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f79dbaf-afc1-54f7-a253-40d232f3b047
+		summarizeBy: none
+		sourceColumn: Defaulted
+
+		annotation SummarizationSetBy = User
+
+	column 'Default 12M'
+		dataType: int64
+		formatString: 0
+		lineageTag: a856af37-c27a-511f-b789-cc2c1786d455
+		summarizeBy: none
+		sourceColumn: Default 12M
+
+		annotation SummarizationSetBy = User
+
+	column 'Known 12M'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a952ffd-8b2f-5566-9316-936cdaac0b0f
+		summarizeBy: none
+		sourceColumn: Known 12M
+
+		annotation SummarizationSetBy = User
+
+	column 'Was Late'
+		dataType: int64
+		formatString: 0
+		lineageTag: dda32525-f269-5711-875a-ba1003bfb31f
+		summarizeBy: none
+		sourceColumn: Was Late
+
+		annotation SummarizationSetBy = User
+
+	column 'Balance Years'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b4d4d118-3dbe-5c57-bbf3-2f78dce8f870
+		summarizeBy: none
+		sourceColumn: Balance Years
+
+		annotation SummarizationSetBy = User
+
+	column Margin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5ddccb2e-67b2-574f-af26-a9ecb87b7834
+		summarizeBy: none
+		sourceColumn: Margin
+
+		annotation SummarizationSetBy = User
+
+	column 'Running Cost'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ccd7bcb5-3559-5f59-8cbc-7afa2d8ecec3
+		summarizeBy: none
+		sourceColumn: Running Cost
+
+		annotation SummarizationSetBy = User
+
+	column Loss
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b5f7e100-df3a-5be8-a2e9-efd1f31b6f76
+		summarizeBy: none
+		sourceColumn: Loss
+
+		annotation SummarizationSetBy = User
+
+	column Profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a937aa7c-ee92-5fe1-ab12-84d11d143a82
+		summarizeBy: none
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = User
+
+	column 'Balance at Default'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d0baeb37-9ab9-57a4-b5d3-dbf931d2c50f
+		summarizeBy: none
+		sourceColumn: Balance at Default
+
+		annotation SummarizationSetBy = User
+
+	column 'Score PD'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c146494-a2de-5091-a6d0-34cc4a9d9d22
+		summarizeBy: none
+		sourceColumn: Score PD
+
+		annotation SummarizationSetBy = User
+
+	column 'Score Band'
+		dataType: string
+		lineageTag: 2a3e0b1b-f4d0-57bb-937b-0663d1d39ff0
+		summarizeBy: none
+		sourceColumn: Score Band
+		sortByColumn: 'Score Band No'
+
+		annotation SummarizationSetBy = User
+
+	column 'Score Band No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 265f06d6-4a1d-5fbe-955d-67bd5c1a8d49
+		summarizeBy: none
+		sourceColumn: Score Band No
+
+		annotation SummarizationSetBy = User
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\loans.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Loan ID", Int64.Type}, {"Start Quarter", type date}, {"Start Year", Int64.Type}, {"Country ID", Int64.Type}, {"Sector ID", Int64.Type}, {"Grade ID", Int64.Type}, {"Amount", type number}, {"Term", Int64.Type}, {"Interest Rate", type number}, {"Margin Rate", type number}, {"Security", type text}, {"Default Month", Int64.Type}, {"Months Observed", Int64.Type}, {"Defaulted", Int64.Type}, {"Default 12M", Int64.Type}, {"Known 12M", Int64.Type}, {"Was Late", Int64.Type}, {"Balance Years", type number}, {"Margin", type number}, {"Running Cost", type number}, {"Loss", type number}, {"Profit", type number}, {"Balance at Default", type number}, {"Score PD", type number}, {"Score Band", type text}, {"Score Band No", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

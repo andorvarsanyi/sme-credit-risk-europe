@@ -1,0 +1,29 @@
+table 'Stress Step'
+	lineageTag: e2e48654-035a-5249-8e38-35db5a16bf64
+
+	column Step
+		dataType: string
+		lineageTag: 6ddebe87-9594-541a-be6f-6b4d73f53082
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4866a901-b702-5851-8b58-a76a48c3b33d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Stress Step' = calculated
+		mode: import
+		source =
+				UNION ( ROW ( "Step", "Income", "Order", 0 ), SELECTCOLUMNS ( Sector, "Step", Sector[Sector], "Order", RANKX ( ALL ( Sector ), CALCULATE ( SUM ( Balances[Balance x PD] ) ) ) ) )
+

@@ -1,0 +1,33 @@
+table 'Loss Share'
+	lineageTag: 5d1a4b6b-6af2-5128-a937-84166be2b797
+
+	column 'Loss Share'
+		dataType: string
+		lineageTag: 86ec81b0-0d13-5eaa-ad05-844aeb7684ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Loss Share]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = User
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5a1050b-edeb-5a4b-aca3-3b4d24b681b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Loss Share' = calculated
+		mode: import
+		source =
+				DATATABLE ( "Loss Share", STRING, "Order", INTEGER, {
+				    { "as today", 0 },
+				    { "+10 pts", 1 },
+				    { "+20 pts", 2 }
+				} )
+

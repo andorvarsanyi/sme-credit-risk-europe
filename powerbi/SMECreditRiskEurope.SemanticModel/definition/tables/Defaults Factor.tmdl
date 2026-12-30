@@ -1,0 +1,21 @@
+table 'Defaults Factor'
+	lineageTag: eb69c783-bd1a-5e04-99f9-64de69ea9c7d
+
+	column 'Defaults Factor'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 315f36b9-a56c-55c5-922f-82493c6351a3
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Defaults Factor' = calculated
+		mode: import
+		source = GENERATESERIES(1, 4, 0.1)
+

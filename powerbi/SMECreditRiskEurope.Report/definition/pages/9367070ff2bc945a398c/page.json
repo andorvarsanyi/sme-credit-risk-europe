@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9367070ff2bc945a398c",
+  "displayName": "Price and Risk",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FC'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F6FC'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "8884d16f43e931dca72e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "d36632c061f8c490b151",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "29bf3fd0bfb56d112c1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "bc93065dc2b9c49be432",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "517d262c33368d43fb94",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "fa715c58500adf1c5aad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "f0689c8cb270387e49c7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "5a6ffb2ac947a35d0d43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "19a0f40f13ae6655d6ef",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cd3ad0a8f2e934e69912",
+      "target": "4491d6b7ded8525424b7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa715c58500adf1c5aad",
+      "target": "cd3ad0a8f2e934e69912",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "8884d16f43e931dca72e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "d36632c061f8c490b151",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "29bf3fd0bfb56d112c1c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "bc93065dc2b9c49be432",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "517d262c33368d43fb94",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "fa715c58500adf1c5aad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "f0689c8cb270387e49c7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "5a6ffb2ac947a35d0d43",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "cd3ad0a8f2e934e69912",
+      "type": "NoFilter"
+    },
+    {
+      "source": "19a0f40f13ae6655d6ef",
+      "target": "4491d6b7ded8525424b7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fa715c58500adf1c5aad",
+      "target": "19a0f40f13ae6655d6ef",
+      "type": "NoFilter"
+    }
+  ]
+}

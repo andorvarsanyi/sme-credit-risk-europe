@@ -1,0 +1,59 @@
+relationship 2a1f7f32-574f-51d0-a4e4-2205769506af
+	fromColumn: Loans.'Country ID'
+	toColumn: Country.'Country ID'
+
+relationship 4d701b4c-2c1a-53a9-9ba2-a7ccb2e0cbe2
+	fromColumn: Loans.'Sector ID'
+	toColumn: Sector.'Sector ID'
+
+relationship 2df87afb-1765-5c75-b2f3-d52f99687e03
+	fromColumn: Loans.'Grade ID'
+	toColumn: Grade.'Grade ID'
+
+relationship 6660ba75-38f1-57e1-99a9-5287c0bbfdd5
+	fromColumn: Loans.Security
+	toColumn: Security.Security
+
+relationship 65146292-5e36-57de-8c18-30bb37417833
+	fromColumn: Balances.'Country ID'
+	toColumn: Country.'Country ID'
+
+relationship ff80007d-2d4a-5621-acb4-59a4da2f5b97
+	fromColumn: Balances.'Sector ID'
+	toColumn: Sector.'Sector ID'
+
+relationship d0aef6de-0a41-510b-8e2f-85de181af68f
+	fromColumn: Balances.'Grade ID'
+	toColumn: Grade.'Grade ID'
+
+relationship 1b104d8f-51ab-59f2-bd9b-2995f3dea54d
+	fromColumn: Balances.Security
+	toColumn: Security.Security
+
+relationship 688e4cc6-a920-5b42-9463-275de4d0e6d9
+	fromColumn: Losses.'Country ID'
+	toColumn: Country.'Country ID'
+
+relationship e0f0cc41-1ebf-566d-b96f-e9a384b883f7
+	fromColumn: Losses.'Sector ID'
+	toColumn: Sector.'Sector ID'
+
+relationship 9d41d6b8-b8d2-56eb-b1aa-da3dcf392857
+	fromColumn: Losses.'Grade ID'
+	toColumn: Grade.'Grade ID'
+
+relationship 9f4e2b1d-fb36-51b2-9eff-98250bb76ddb
+	fromColumn: Losses.Security
+	toColumn: Security.Security
+
+relationship 681fe3f8-ef3b-5607-9f6c-73425fe0987e
+	fromColumn: Balances.Date
+	toColumn: Date.Date
+
+relationship 6f167fb7-a805-511e-8463-00e84ffc6d27
+	fromColumn: Losses.Date
+	toColumn: Date.Date
+
+relationship 94ea5323-2e05-5ef4-af43-fb09981d4ef8
+	fromColumn: Loans.'Start Quarter'
+	toColumn: Date.Date

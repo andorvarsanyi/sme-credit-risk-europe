@@ -1,0 +1,4 @@
+expression DataFolder = "C:\projects\sme-credit-risk-europe\data\model" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c1cd6165-f7af-5c55-9de9-901fe8c71cae
+
+	annotation PBI_ResultType = Text

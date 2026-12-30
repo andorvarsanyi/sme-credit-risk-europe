@@ -1,0 +1,83 @@
+table Losses
+	lineageTag: a300c6e6-2a7c-5b48-a83f-9448b0283114
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: e6df355d-8342-5947-8b1f-e539896edea6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81d73da1-7df1-5617-a538-bde548382146
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Sector ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 552b092a-bc05-5252-bbfa-3d71b2be90af
+		summarizeBy: none
+		sourceColumn: Sector ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Grade ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3ad2b31c-67a7-5a8d-a251-bd7389ed9f3a
+		summarizeBy: none
+		sourceColumn: Grade ID
+
+		annotation SummarizationSetBy = User
+
+	column Security
+		dataType: string
+		isHidden
+		lineageTag: f00347bf-a097-5486-8cb9-a9ff5694b37b
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = User
+
+	column Defaults
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b733443-be67-5b0c-9783-22c86491ae37
+		summarizeBy: none
+		sourceColumn: Defaults
+
+		annotation SummarizationSetBy = User
+
+	column Loss
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eac3d591-483e-5e11-961a-8a8e7e8e41e9
+		summarizeBy: none
+		sourceColumn: Loss
+
+		annotation SummarizationSetBy = User
+
+	partition Losses = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\losses.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date", type date}, {"Country ID", Int64.Type}, {"Sector ID", Int64.Type}, {"Grade ID", Int64.Type}, {"Security", type text}, {"Defaults", Int64.Type}, {"Loss", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

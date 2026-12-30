@@ -1,0 +1,40 @@
+table Country
+	lineageTag: f6b57677-34ed-5c63-98d8-dfc9d2032394
+
+	column 'Country ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41fa2a6b-b5c0-5955-9ffa-85602c78d7dc
+		summarizeBy: none
+		sourceColumn: Country ID
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: c1243b8c-9b92-5708-af4b-bf8a7f078194
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 397b8df9-c569-54ee-a101-2f40f864b0f4
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\country.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Country ID", Int64.Type}, {"Country", type text}, {"Region", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

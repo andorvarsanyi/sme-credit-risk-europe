@@ -1,0 +1,798 @@
+table 'Key Measures'
+	lineageTag: 2e5dace0-a70b-5d14-ab98-fd5e56cb282a
+
+	measure Balance =
+			VAR _D = MAX ( 'Date'[Date] )
+			RETURN
+			    CALCULATE ( SUM ( Balances[Balance] ), 'Date'[Date] = _D )
+		formatString: #,0
+		displayFolder: 1 Loan book
+		lineageTag: 8c393a28-6535-572b-afcf-dd5880c452ae
+
+	measure 'Balance m' = [Balance] / 1000000
+		formatString: #,0.0
+		displayFolder: 1 Loan book
+		lineageTag: 6eae21a2-0f47-53f5-9249-aa102771f66c
+
+	measure 'Late %' = DIVIDE ( CALCULATE ( [Balance], Balances[Status] = "Late" ), [Balance] )
+		formatString: 0.00%
+		displayFolder: 1 Loan book
+		lineageTag: 178b2c1b-2126-5469-b53f-5cec817a58bd
+
+	measure 'Average Balance m' = DIVIDE ( SUM ( Balances[Balance] ), COUNTROWS ( VALUES ( 'Date'[Date] ) ) ) / 1000000
+		formatString: #,0.0
+		displayFolder: 1 Loan book
+		lineageTag: ecc50a99-4e5a-567c-87b7-2aaca875451b
+
+	measure 'Average Loans' = DIVIDE ( SUM ( Balances[Loans] ), COUNTROWS ( VALUES ( 'Date'[Date] ) ) )
+		formatString: #,0
+		displayFolder: 1 Loan book
+		lineageTag: 9a210b69-5d0b-575d-9daa-b3823ffb3699
+
+	measure Defaults = SUM ( Losses[Defaults] ) + 0
+		formatString: #,0
+		displayFolder: 1 Loan book
+		lineageTag: 67a7a9a2-7782-56b6-9095-e35138658ea8
+
+	measure 'Default Rate %' = DIVIDE ( [Defaults], [Average Loans] )
+		formatString: 0.0%
+		displayFolder: 1 Loan book
+		lineageTag: c9d55a21-8ac1-5e71-bbb0-91810b381da5
+
+	measure 'Margin m' = SUM ( Balances[Yearly Margin] ) * 0.25 / 1000000
+		formatString: #,0.0
+		displayFolder: 2 Result of the year
+		lineageTag: b60c487d-efe8-57dd-8341-198e56c203ce
+
+	measure 'Running Cost m' = SUM ( Balances[Balance] ) * 0.25 * 0.008 / 1000000
+		formatString: #,0.0
+		displayFolder: 2 Result of the year
+		lineageTag: caa27abe-62d5-5398-8f9d-1e2251f8e128
+
+	measure 'Losses m' = SUM ( Losses[Loss] ) / 1000000 + 0
+		formatString: #,0.0
+		displayFolder: 2 Result of the year
+		lineageTag: e0c3b8e1-9a06-518b-9e5b-1c98f511a155
+
+	measure 'Profit m' = [Margin m] - [Running Cost m] - [Losses m]
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 2 Result of the year
+		lineageTag: 7d8adf7f-6298-56e5-9f08-0419f3d6acd7
+
+	measure 'Profit %' = DIVIDE ( [Profit m], [Average Balance m] )
+		formatString: 0.0%;−0.0%;0.0%
+		displayFolder: 2 Result of the year
+		lineageTag: 1f4c7165-8d97-512b-bf7e-bc23f777276d
+
+	measure 'Losses %' = DIVIDE ( [Losses m], [Average Balance m] )
+		formatString: 0.0%
+		displayFolder: 2 Result of the year
+		lineageTag: 27b6b479-e29d-5a94-a27c-247b09e5dd09
+
+	measure 'Minus Running Cost m' = - [Running Cost m]
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 2 Result of the year
+		lineageTag: 011453c7-5b54-5b55-a983-dee01e168e0f
+
+	measure 'Minus Losses m' = - [Losses m]
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 2 Result of the year
+		lineageTag: eef807e8-1aa1-530b-9ab8-c35b2117bf8d
+
+	measure 'Selected Metric' =
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Metric], "Default rate" ),
+			    "Lent out", [Balance m],
+			    "Late loans", [Late %],
+			    "Default rate", [Default Rate %],
+			    "Losses", [Losses %],
+			    "Profit", [Profit %]
+			)
+		displayFolder: 3 Selected figure
+		lineageTag: 4afff424-99b9-5b35-8f35-d6ce8bec0471
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Lent out", "#,0.0", "0.0%;−0.0%;0.0%" )
+
+	measure 'Selected Metric LY' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			RETURN
+			    CALCULATE ( [Selected Metric], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+		displayFolder: 3 Selected figure
+		lineageTag: 7a0968a0-47e2-5e71-b9a2-0e647e2906cf
+
+		formatStringDefinition = IF ( SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Lent out", "#,0.0", "0.0%;−0.0%;0.0%" )
+
+	measure 'Selected Change' =
+			VAR _C = [Selected Metric] - [Selected Metric LY]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Selected Metric LY] ),
+			        IF ( SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Lent out", FORMAT ( DIVIDE ( _C, [Selected Metric LY] ), "▲ 0.0%;▼ 0.0%;0.0%" ), FORMAT ( 100 * _C, "▲ 0.0;▼ 0.0;0.0" ) & " pts" )
+			    )
+		displayFolder: 3 Selected figure
+		lineageTag: dfd7f1a7-235c-5aaf-b3d2-91fc710ff181
+
+	measure 'Selected Change Colour' =
+			VAR _C = [Selected Metric] - [Selected Metric LY]
+			RETURN
+			    IF ( SELECTEDVALUE ( Metric[Metric], "Default rate" ) IN { "Lent out", "Profit" }, IF ( _C >= 0, "#1E9E6A", "#E5484D" ), IF ( _C <= 0, "#1E9E6A", "#E5484D" ) )
+		displayFolder: 3 Selected figure
+		lineageTag: 093ad95f-d57e-5b57-9d1d-729c025e0d60
+
+	measure 'Selected Title' =
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Metric], "Default rate" ),
+			    "Lent out", "Money lent out, EUR million",
+			    "Late loans", "Share of the balance that is at least 30 days late",
+			    "Default rate", "Loans that defaulted in the year, % of open loans",
+			    "Losses", "Losses of the year, % of the balance",
+			    "Profit", "Profit after losses and running cost, % of the balance"
+			)
+		displayFolder: 3 Selected figure
+		lineageTag: b9b114d8-0452-5bdc-a6ed-99a4b204e2fe
+
+	measure 'Selected Colour' =
+			SWITCH (
+			    SELECTEDVALUE ( Metric[Metric], "Default rate" ),
+			    "Lent out", "#4880FA",
+			    "Late loans", "#F2A33A",
+			    "Default rate", "#EF5D78",
+			    "Losses", "#7C5CFA",
+			    "Profit", "#14B8A6"
+			)
+		displayFolder: 3 Selected figure
+		lineageTag: 743de3c0-004f-5694-a388-24206c8a4111
+
+	measure 'Map Colour' =
+			VAR _All = FILTER ( ADDCOLUMNS ( ALLSELECTED ( Country[Country] ), "@v", [Selected Metric] ), NOT ISBLANK ( [@v] ) )
+			VAR _V = [Selected Metric]
+			VAR _Lo = MINX ( _All, [@v] )
+			VAR _Hi = MAXX ( _All, [@v] )
+			VAR _T = DIVIDE ( _V - _Lo, _Hi - _Lo, 0.5 )
+			VAR _Up = DIVIDE ( _V, MAX ( _Hi, 0.001 ) )
+			VAR _Down = DIVIDE ( _V, MIN ( _Lo, -0.001 ) )
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Metric[Metric], "Default rate" ),
+			        "Lent out", "rgb(" & FORMAT ( 220 + -191 * _T, "0" ) & "," & FORMAT ( 231 + -168 * _T, "0" ) & "," & FORMAT ( 255 + -87 * _T, "0" ) & ")",
+			        "Late loans", "rgb(" & FORMAT ( 253 + -73 * _T, "0" ) & "," & FORMAT ( 235 + -140 * _T, "0" ) & "," & FORMAT ( 208 + -202 * _T, "0" ) & ")",
+			        "Default rate", "rgb(" & FORMAT ( 253 + -90 * _T, "0" ) & "," & FORMAT ( 225 + -207 * _T, "0" ) & "," & FORMAT ( 230 + -172 * _T, "0" ) & ")",
+			        "Losses", "rgb(" & FORMAT ( 233 + -166 * _T, "0" ) & "," & FORMAT ( 226 + -192 * _T, "0" ) & "," & FORMAT ( 255 + -97 * _T, "0" ) & ")",
+			        "Profit", IF ( _V >= 0, "rgb(" & FORMAT ( 227 + -212 * _Up, "0" ) & "," & FORMAT ( 246 + -103 * _Up, "0" ) & "," & FORMAT ( 241 + -113 * _Up, "0" ) & ")", "rgb(" & FORMAT ( 252 + -37 * _Down, "0" ) & "," & FORMAT ( 224 + -186 * _Down, "0" ) & "," & FORMAT ( 227 + -166 * _Down, "0" ) & ")" )
+			    )
+		displayFolder: 3 Selected figure
+		lineageTag: 32196849-cbd5-5971-981e-024823c5fce5
+
+	measure 'Selected Bar' =
+			VAR _All = ADDCOLUMNS ( ALLSELECTED ( Sector[Sector] ), "@v", [Selected Metric], "@l", [Selected Metric LY] )
+			VAR _Hi = MAX ( MAX ( MAXX ( _All, [@v] ), MAXX ( _All, [@l] ) ), 0 )
+			VAR _Lo = MIN ( MIN ( MINX ( _All, [@v] ), MINX ( _All, [@l] ) ), 0 )
+			VAR _S = DIVIDE ( 216, _Hi - _Lo )
+			VAR _V = [Selected Metric]
+			VAR _L = [Selected Metric LY]
+			VAR _X = FORMAT ( ( MIN ( _V, 0 ) - _Lo ) * _S, "0" )
+			VAR _W = FORMAT ( MAX ( ABS ( _V ) * _S, 2 ), "0" )
+			VAR _C = SUBSTITUTE ( IF ( _V < 0, "#E5484D", [Selected Colour] ), "#", "#" )
+			VAR _Tick = IF ( NOT ISBLANK ( _L ), "<rect x='" & FORMAT ( ( _L - _Lo ) * _S, "0" ) & "' y='0' width='3' height='24' rx='1' fill='#323232'/>", "" )
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='230' height='24' viewBox='0 0 230 24'><rect x='0' y='4' rx='5' width='220' height='16' fill='#F1F4FA'/><rect x='"
+			        & _X
+			        & "' y='4' rx='5' width='"
+			        & _W
+			        & "' height='16' fill='"
+			        & _C
+			        & "'/>"
+			        & _Tick
+			        & "</svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 3 Selected figure
+		lineageTag: e6b25224-6455-5252-addc-4b33867693a6
+		dataCategory: ImageUrl
+
+	measure 'Card Lent out' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _V = [Balance m]
+			VAR _L = CALCULATE ( [Balance m], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+			VAR _Sel = SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Lent out"
+			VAR _On = IF ( _Sel, "1", "0" )
+			VAR _Line = IF ( _Sel, "#4880FA", "#E3E8F2" )
+			VAR _Thick = IF ( _Sel, "2", "1" )
+			VAR _Ring = IF ( _Sel, "#4880FA", "#C9D1DE" )
+			VAR _Title = "Lent out, EUR million"
+			VAR _Value = FORMAT ( _V, "#,0.0" )
+			VAR _Change = IF ( ISBLANK ( _L ), "first year", FORMAT ( DIVIDE ( _V - _L, _L ), "▲ 0.0%;▼ 0.0%;0.0%" ) )
+			VAR _Before = IF ( ISBLANK ( _L ), "", "Year before " & FORMAT ( _L, "#,0.0" ) )
+			VAR _Colour = SUBSTITUTE ( IF ( ISBLANK ( _L ), "#6B7280", IF ( _V >= _L, "#1E9E6A", "#E5484D" ) ), "#", "#" )
+			VAR _T = FILTER ( ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) ), "@o", CALCULATE ( MAX ( 'Date'[Year] ) ), "@v", [Balance m] ), NOT ISBLANK ( [@v] ) )
+			VAR _Lo = MIN ( 0, MINX ( _T, [@v] ) )
+			VAR _Hi = MAXX ( _T, [@v] )
+			VAR _A = MINX ( _T, [@o] )
+			VAR _B = MAXX ( _T, [@o] )
+			VAR _P =
+			    CONCATENATEX (
+			        _T,
+			        FORMAT ( 140 + 104 * DIVIDE ( [@o] - _A, _B - _A ), "0" ) & "," & FORMAT ( 100 - 56 * DIVIDE ( [@v] - _Lo, _Hi - _Lo, 0.5 ), "0" ),
+			        " ", [@o], ASC
+			    )
+			VAR _O = _Y
+			VAR _Dv = MAXX ( FILTER ( _T, [@o] = _O ), [@v] )
+			VAR _Dx = FORMAT ( 140 + 104 * DIVIDE ( _O - _A, _B - _A ), "0" )
+			VAR _Dy = FORMAT ( 100 - 56 * DIVIDE ( _Dv - _Lo, _Hi - _Lo, 0.5 ), "0" )
+			VAR _Extra = ""
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='124' viewBox='0 0 262 124'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4880FA' stop-opacity='0.38'/><stop offset='1' stop-color='#4880FA' stop-opacity='0.02'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#4880FA' stop-opacity='0.13'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='260' height='122' rx='12' fill='#FFFFFF' stroke='"
+			        & _Line
+			        & "' stroke-width='"
+			        & _Thick
+			        & "'/><rect x='1' y='1' width='260' height='122' rx='12' fill='url(#b)' opacity='"
+			        & _On
+			        & "'/><circle cx='242' cy='20' r='6' fill='#FFFFFF' stroke='"
+			        & _Ring
+			        & "' stroke-width='2'/><circle cx='242' cy='20' r='3' fill='#4880FA' opacity='"
+			        & _On
+			        & "'/><text x='16' y='26' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280'>"
+			        & _Title
+			        & "</text><text x='16' y='62' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='27' fill='#323232'>"
+			        & _Value
+			        & "</text><text x='16' y='86' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='13' fill='"
+			        & _Colour
+			        & "'>"
+			        & _Change
+			        & "</text><text x='16' y='106' font-family='Segoe UI, sans-serif' font-size='11.5' fill='#6B7280'>"
+			        & _Before
+			        & "</text><polygon points='140,108 "
+			        & _P
+			        & " 244,108' fill='url(#g)'/>"
+			        & _Extra
+			        & "<polyline points='"
+			        & _P
+			        & "' fill='none' stroke='#4880FA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='"
+			        & _Dx
+			        & "' cy='"
+			        & _Dy
+			        & "' r='4' fill='#4880FA' stroke='#FFFFFF' stroke-width='1.5'/></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 4 Figure cards
+		lineageTag: 86d26c12-e537-5e52-bcc4-b694278efc70
+		dataCategory: ImageUrl
+
+	measure 'Card Late loans' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _V = [Late %]
+			VAR _L = CALCULATE ( [Late %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+			VAR _Sel = SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Late loans"
+			VAR _On = IF ( _Sel, "1", "0" )
+			VAR _Line = IF ( _Sel, "#F2A33A", "#E3E8F2" )
+			VAR _Thick = IF ( _Sel, "2", "1" )
+			VAR _Ring = IF ( _Sel, "#F2A33A", "#C9D1DE" )
+			VAR _Title = "At least 30 days late"
+			VAR _Value = FORMAT ( _V, "0.00%" )
+			VAR _Change = IF ( ISBLANK ( _L ), "first year", FORMAT ( 100 * ( _V - _L ), "▲ 0.00;▼ 0.00;0.00" ) & " points" )
+			VAR _Before = IF ( ISBLANK ( _L ), "", "Year before " & FORMAT ( _L, "0.00%" ) )
+			VAR _Colour = SUBSTITUTE ( IF ( ISBLANK ( _L ), "#6B7280", IF ( _V <= _L, "#1E9E6A", "#E5484D" ) ), "#", "#" )
+			VAR _T = FILTER ( ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) ), "@o", CALCULATE ( MAX ( 'Date'[Year] ) ), "@v", [Late %] ), NOT ISBLANK ( [@v] ) )
+			VAR _Lo = MIN ( 0, MINX ( _T, [@v] ) )
+			VAR _Hi = MAXX ( _T, [@v] )
+			VAR _A = MINX ( _T, [@o] )
+			VAR _B = MAXX ( _T, [@o] )
+			VAR _P =
+			    CONCATENATEX (
+			        _T,
+			        FORMAT ( 140 + 104 * DIVIDE ( [@o] - _A, _B - _A ), "0" ) & "," & FORMAT ( 100 - 56 * DIVIDE ( [@v] - _Lo, _Hi - _Lo, 0.5 ), "0" ),
+			        " ", [@o], ASC
+			    )
+			VAR _O = _Y
+			VAR _Dv = MAXX ( FILTER ( _T, [@o] = _O ), [@v] )
+			VAR _Dx = FORMAT ( 140 + 104 * DIVIDE ( _O - _A, _B - _A ), "0" )
+			VAR _Dy = FORMAT ( 100 - 56 * DIVIDE ( _Dv - _Lo, _Hi - _Lo, 0.5 ), "0" )
+			VAR _Extra = ""
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='124' viewBox='0 0 262 124'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#F2A33A' stop-opacity='0.38'/><stop offset='1' stop-color='#F2A33A' stop-opacity='0.02'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#F2A33A' stop-opacity='0.13'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='260' height='122' rx='12' fill='#FFFFFF' stroke='"
+			        & _Line
+			        & "' stroke-width='"
+			        & _Thick
+			        & "'/><rect x='1' y='1' width='260' height='122' rx='12' fill='url(#b)' opacity='"
+			        & _On
+			        & "'/><circle cx='242' cy='20' r='6' fill='#FFFFFF' stroke='"
+			        & _Ring
+			        & "' stroke-width='2'/><circle cx='242' cy='20' r='3' fill='#F2A33A' opacity='"
+			        & _On
+			        & "'/><text x='16' y='26' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280'>"
+			        & _Title
+			        & "</text><text x='16' y='62' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='27' fill='#323232'>"
+			        & _Value
+			        & "</text><text x='16' y='86' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='13' fill='"
+			        & _Colour
+			        & "'>"
+			        & _Change
+			        & "</text><text x='16' y='106' font-family='Segoe UI, sans-serif' font-size='11.5' fill='#6B7280'>"
+			        & _Before
+			        & "</text><polygon points='140,108 "
+			        & _P
+			        & " 244,108' fill='url(#g)'/>"
+			        & _Extra
+			        & "<polyline points='"
+			        & _P
+			        & "' fill='none' stroke='#F2A33A' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='"
+			        & _Dx
+			        & "' cy='"
+			        & _Dy
+			        & "' r='4' fill='#F2A33A' stroke='#FFFFFF' stroke-width='1.5'/></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 4 Figure cards
+		lineageTag: 46f0baea-afe6-55be-81d0-dad9b8d91e6c
+		dataCategory: ImageUrl
+
+	measure 'Card Default rate' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _V = [Default Rate %]
+			VAR _L = CALCULATE ( [Default Rate %], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+			VAR _Sel = SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Default rate"
+			VAR _On = IF ( _Sel, "1", "0" )
+			VAR _Line = IF ( _Sel, "#EF5D78", "#E3E8F2" )
+			VAR _Thick = IF ( _Sel, "2", "1" )
+			VAR _Ring = IF ( _Sel, "#EF5D78", "#C9D1DE" )
+			VAR _Title = "Defaulted in the year"
+			VAR _Value = FORMAT ( _V, "0.0%" )
+			VAR _Change = IF ( ISBLANK ( _L ), "first year", FORMAT ( 100 * ( _V - _L ), "▲ 0.00;▼ 0.00;0.00" ) & " points" )
+			VAR _Before = IF ( ISBLANK ( _L ), "", "Year before " & FORMAT ( _L, "0.0%" ) )
+			VAR _Colour = SUBSTITUTE ( IF ( ISBLANK ( _L ), "#6B7280", IF ( _V <= _L, "#1E9E6A", "#E5484D" ) ), "#", "#" )
+			VAR _T = FILTER ( ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) ), "@o", CALCULATE ( MAX ( 'Date'[Year] ) ), "@v", [Default Rate %] ), NOT ISBLANK ( [@v] ) )
+			VAR _Lo = MIN ( 0, MINX ( _T, [@v] ) )
+			VAR _Hi = MAXX ( _T, [@v] )
+			VAR _A = MINX ( _T, [@o] )
+			VAR _B = MAXX ( _T, [@o] )
+			VAR _P =
+			    CONCATENATEX (
+			        _T,
+			        FORMAT ( 140 + 104 * DIVIDE ( [@o] - _A, _B - _A ), "0" ) & "," & FORMAT ( 100 - 56 * DIVIDE ( [@v] - _Lo, _Hi - _Lo, 0.5 ), "0" ),
+			        " ", [@o], ASC
+			    )
+			VAR _O = _Y
+			VAR _Dv = MAXX ( FILTER ( _T, [@o] = _O ), [@v] )
+			VAR _Dx = FORMAT ( 140 + 104 * DIVIDE ( _O - _A, _B - _A ), "0" )
+			VAR _Dy = FORMAT ( 100 - 56 * DIVIDE ( _Dv - _Lo, _Hi - _Lo, 0.5 ), "0" )
+			VAR _Extra = ""
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='124' viewBox='0 0 262 124'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#EF5D78' stop-opacity='0.38'/><stop offset='1' stop-color='#EF5D78' stop-opacity='0.02'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#EF5D78' stop-opacity='0.13'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='260' height='122' rx='12' fill='#FFFFFF' stroke='"
+			        & _Line
+			        & "' stroke-width='"
+			        & _Thick
+			        & "'/><rect x='1' y='1' width='260' height='122' rx='12' fill='url(#b)' opacity='"
+			        & _On
+			        & "'/><circle cx='242' cy='20' r='6' fill='#FFFFFF' stroke='"
+			        & _Ring
+			        & "' stroke-width='2'/><circle cx='242' cy='20' r='3' fill='#EF5D78' opacity='"
+			        & _On
+			        & "'/><text x='16' y='26' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280'>"
+			        & _Title
+			        & "</text><text x='16' y='62' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='27' fill='#323232'>"
+			        & _Value
+			        & "</text><text x='16' y='86' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='13' fill='"
+			        & _Colour
+			        & "'>"
+			        & _Change
+			        & "</text><text x='16' y='106' font-family='Segoe UI, sans-serif' font-size='11.5' fill='#6B7280'>"
+			        & _Before
+			        & "</text><polygon points='140,108 "
+			        & _P
+			        & " 244,108' fill='url(#g)'/>"
+			        & _Extra
+			        & "<polyline points='"
+			        & _P
+			        & "' fill='none' stroke='#EF5D78' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='"
+			        & _Dx
+			        & "' cy='"
+			        & _Dy
+			        & "' r='4' fill='#EF5D78' stroke='#FFFFFF' stroke-width='1.5'/></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 4 Figure cards
+		lineageTag: 3c445fa0-b01d-5fab-aa48-83c4b13a74e5
+		dataCategory: ImageUrl
+
+	measure 'Card Losses' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _V = [Losses m]
+			VAR _L = CALCULATE ( [Losses m], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+			VAR _Sel = SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Losses"
+			VAR _On = IF ( _Sel, "1", "0" )
+			VAR _Line = IF ( _Sel, "#7C5CFA", "#E3E8F2" )
+			VAR _Thick = IF ( _Sel, "2", "1" )
+			VAR _Ring = IF ( _Sel, "#7C5CFA", "#C9D1DE" )
+			VAR _Title = "Losses, EUR million"
+			VAR _Value = FORMAT ( _V, "#,0.0" )
+			VAR _Change = IF ( ISBLANK ( _L ), "first year", FORMAT ( DIVIDE ( _V - _L, _L ), "▲ 0.0%;▼ 0.0%;0.0%" ) )
+			VAR _Before = IF ( ISBLANK ( _L ), "", "Year before " & FORMAT ( _L, "#,0.0" ) )
+			VAR _Colour = SUBSTITUTE ( IF ( ISBLANK ( _L ), "#6B7280", IF ( _V <= _L, "#1E9E6A", "#E5484D" ) ), "#", "#" )
+			VAR _T = FILTER ( ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) ), "@o", CALCULATE ( MAX ( 'Date'[Year] ) ), "@v", [Losses m] ), NOT ISBLANK ( [@v] ) )
+			VAR _Lo = MIN ( 0, MINX ( _T, [@v] ) )
+			VAR _Hi = MAXX ( _T, [@v] )
+			VAR _A = MINX ( _T, [@o] )
+			VAR _B = MAXX ( _T, [@o] )
+			VAR _P =
+			    CONCATENATEX (
+			        _T,
+			        FORMAT ( 140 + 104 * DIVIDE ( [@o] - _A, _B - _A ), "0" ) & "," & FORMAT ( 100 - 56 * DIVIDE ( [@v] - _Lo, _Hi - _Lo, 0.5 ), "0" ),
+			        " ", [@o], ASC
+			    )
+			VAR _O = _Y
+			VAR _Dv = MAXX ( FILTER ( _T, [@o] = _O ), [@v] )
+			VAR _Dx = FORMAT ( 140 + 104 * DIVIDE ( _O - _A, _B - _A ), "0" )
+			VAR _Dy = FORMAT ( 100 - 56 * DIVIDE ( _Dv - _Lo, _Hi - _Lo, 0.5 ), "0" )
+			VAR _Extra = ""
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='124' viewBox='0 0 262 124'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7C5CFA' stop-opacity='0.38'/><stop offset='1' stop-color='#7C5CFA' stop-opacity='0.02'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#7C5CFA' stop-opacity='0.13'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='260' height='122' rx='12' fill='#FFFFFF' stroke='"
+			        & _Line
+			        & "' stroke-width='"
+			        & _Thick
+			        & "'/><rect x='1' y='1' width='260' height='122' rx='12' fill='url(#b)' opacity='"
+			        & _On
+			        & "'/><circle cx='242' cy='20' r='6' fill='#FFFFFF' stroke='"
+			        & _Ring
+			        & "' stroke-width='2'/><circle cx='242' cy='20' r='3' fill='#7C5CFA' opacity='"
+			        & _On
+			        & "'/><text x='16' y='26' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280'>"
+			        & _Title
+			        & "</text><text x='16' y='62' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='27' fill='#323232'>"
+			        & _Value
+			        & "</text><text x='16' y='86' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='13' fill='"
+			        & _Colour
+			        & "'>"
+			        & _Change
+			        & "</text><text x='16' y='106' font-family='Segoe UI, sans-serif' font-size='11.5' fill='#6B7280'>"
+			        & _Before
+			        & "</text><polygon points='140,108 "
+			        & _P
+			        & " 244,108' fill='url(#g)'/>"
+			        & _Extra
+			        & "<polyline points='"
+			        & _P
+			        & "' fill='none' stroke='#7C5CFA' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='"
+			        & _Dx
+			        & "' cy='"
+			        & _Dy
+			        & "' r='4' fill='#7C5CFA' stroke='#FFFFFF' stroke-width='1.5'/></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 4 Figure cards
+		lineageTag: 6e4875d6-6a2a-56dc-af5c-eccc8f58915f
+		dataCategory: ImageUrl
+
+	measure 'Card Profit' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _V = [Profit m]
+			VAR _L = CALCULATE ( [Profit m], REMOVEFILTERS ( 'Date' ), 'Date'[Year] = _Y - 1 )
+			VAR _Sel = SELECTEDVALUE ( Metric[Metric], "Default rate" ) = "Profit"
+			VAR _On = IF ( _Sel, "1", "0" )
+			VAR _Line = IF ( _Sel, "#14B8A6", "#E3E8F2" )
+			VAR _Thick = IF ( _Sel, "2", "1" )
+			VAR _Ring = IF ( _Sel, "#14B8A6", "#C9D1DE" )
+			VAR _Title = "Profit, EUR million"
+			VAR _Value = FORMAT ( _V, "#,0.0;−#,0.0;0.0" )
+			VAR _Change = IF ( ISBLANK ( _L ), "first year", FORMAT ( _V - _L, "▲ 0.0;▼ 0.0;0.0" ) & " million" )
+			VAR _Before = IF ( ISBLANK ( _L ), "", "Year before " & FORMAT ( _L, "#,0.0;−#,0.0;0.0" ) )
+			VAR _Colour = SUBSTITUTE ( IF ( ISBLANK ( _L ), "#6B7280", IF ( _V >= _L, "#1E9E6A", "#E5484D" ) ), "#", "#" )
+			VAR _T = FILTER ( ADDCOLUMNS ( CALCULATETABLE ( VALUES ( 'Date'[Year] ), REMOVEFILTERS ( 'Date' ) ), "@o", CALCULATE ( MAX ( 'Date'[Year] ) ), "@v", [Profit m] ), NOT ISBLANK ( [@v] ) )
+			VAR _Lo = MIN ( 0, MINX ( _T, [@v] ) )
+			VAR _Hi = MAXX ( _T, [@v] )
+			VAR _A = MINX ( _T, [@o] )
+			VAR _B = MAXX ( _T, [@o] )
+			VAR _P =
+			    CONCATENATEX (
+			        _T,
+			        FORMAT ( 140 + 104 * DIVIDE ( [@o] - _A, _B - _A ), "0" ) & "," & FORMAT ( 100 - 56 * DIVIDE ( [@v] - _Lo, _Hi - _Lo, 0.5 ), "0" ),
+			        " ", [@o], ASC
+			    )
+			VAR _O = _Y
+			VAR _Dv = MAXX ( FILTER ( _T, [@o] = _O ), [@v] )
+			VAR _Dx = FORMAT ( 140 + 104 * DIVIDE ( _O - _A, _B - _A ), "0" )
+			VAR _Dy = FORMAT ( 100 - 56 * DIVIDE ( _Dv - _Lo, _Hi - _Lo, 0.5 ), "0" )
+			VAR _Extra = ""
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='262' height='124' viewBox='0 0 262 124'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#14B8A6' stop-opacity='0.38'/><stop offset='1' stop-color='#14B8A6' stop-opacity='0.02'/></linearGradient><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#14B8A6' stop-opacity='0.13'/><stop offset='1' stop-color='#FFFFFF' stop-opacity='0'/></linearGradient></defs><rect x='1' y='1' width='260' height='122' rx='12' fill='#FFFFFF' stroke='"
+			        & _Line
+			        & "' stroke-width='"
+			        & _Thick
+			        & "'/><rect x='1' y='1' width='260' height='122' rx='12' fill='url(#b)' opacity='"
+			        & _On
+			        & "'/><circle cx='242' cy='20' r='6' fill='#FFFFFF' stroke='"
+			        & _Ring
+			        & "' stroke-width='2'/><circle cx='242' cy='20' r='3' fill='#14B8A6' opacity='"
+			        & _On
+			        & "'/><text x='16' y='26' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280'>"
+			        & _Title
+			        & "</text><text x='16' y='62' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='27' fill='#323232'>"
+			        & _Value
+			        & "</text><text x='16' y='86' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='13' fill='"
+			        & _Colour
+			        & "'>"
+			        & _Change
+			        & "</text><text x='16' y='106' font-family='Segoe UI, sans-serif' font-size='11.5' fill='#6B7280'>"
+			        & _Before
+			        & "</text><polygon points='140,108 "
+			        & _P
+			        & " 244,108' fill='url(#g)'/>"
+			        & _Extra
+			        & "<polyline points='"
+			        & _P
+			        & "' fill='none' stroke='#14B8A6' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='"
+			        & _Dx
+			        & "' cy='"
+			        & _Dy
+			        & "' r='4' fill='#14B8A6' stroke='#FFFFFF' stroke-width='1.5'/></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 4 Figure cards
+		lineageTag: 0c227ea3-184d-53f4-bce7-f8dbbf6e65cb
+		dataCategory: ImageUrl
+
+	measure 'Loss Given Default %' = DIVIDE ( SUM ( Loans[Loss] ), SUM ( Loans[Balance at Default] ) )
+		formatString: 0%
+		displayFolder: 5 Price and risk
+		lineageTag: a1152a0c-767e-52ff-91a8-4534606f96dd
+
+	measure 'LGD by Security' = CALCULATE ( [Loss Given Default %], ALL ( Loans ), ALL ( Country ), ALL ( Sector ), ALL ( Grade ), ALL ( 'Date' ), VALUES ( Security[Security] ) )
+		formatString: 0%
+		displayFolder: 5 Price and risk
+		lineageTag: 7a8b8fb1-71de-525c-a6db-9ae5e9b1e6c3
+
+	measure 'Expected Loss %' = DIVIDE ( SUMX ( VALUES ( Security[Security] ), [LGD by Security] * CALCULATE ( SUMX ( Loans, Loans[Amount] * Loans[Score PD] ) ) ), SUM ( Loans[Amount] ) )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 5c754257-4524-5850-ac07-2428509c25ea
+
+	measure 'Margin Charged %' = DIVIDE ( SUMX ( Loans, Loans[Amount] * Loans[Margin Rate] ), SUM ( Loans[Amount] ) ) / 100
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 1ca3e9cb-6d44-5810-8bfd-8d22dba508bd
+
+	measure 'Cost of Risk %' = [Expected Loss %] + 0.008
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 3f8b4a7a-f2dd-540d-b7f0-a862296dc581
+
+	measure 'Gap Base %' = MIN ( [Margin Charged %], [Cost of Risk %] )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 793b3078-4b77-51f9-827d-ea835c81cc9c
+
+	measure 'Gap Earned %' = MAX ( [Margin Charged %] - [Cost of Risk %], 0 )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 2d051c98-aed4-5138-99a5-263ab7ca6f7b
+
+	measure 'Gap Missing %' = MAX ( [Cost of Risk %] - [Margin Charged %], 0 )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 8cb0b4b9-5f94-5039-820a-70d443708e38
+
+	measure 'Defaulted by Month %' =
+			VAR _M = MAX ( Age[Month] )
+			VAR _All = CALCULATE ( COUNTROWS ( Loans ) )
+			VAR _Seen = CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M )
+			RETURN
+			    IF (
+			        _Seen >= 0.5 * _All,
+			        DIVIDE ( CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M, Loans[Default Month] > 0, Loans[Default Month] <= _M ) + 0, _Seen )
+			    )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: c6dc4a9c-2cc5-5313-a2a6-c1096b30b424
+
+	measure 'Before the Shock %' =
+			VAR _M = MAX ( Age[Month] )
+			VAR _All = CALCULATE ( COUNTROWS ( Loans ), REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2019, 2020, 2021 } )
+			VAR _Seen = CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M, REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2019, 2020, 2021 } )
+			RETURN
+			    IF (
+			        _Seen >= 0.5 * _All,
+			        DIVIDE ( CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M, Loans[Default Month] > 0, Loans[Default Month] <= _M, REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2019, 2020, 2021 } ) + 0, _Seen )
+			    )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: 8443a9e4-9b80-5daf-99d8-7c1a5ef93a91
+
+	measure 'After the Shock %' =
+			VAR _M = MAX ( Age[Month] )
+			VAR _All = CALCULATE ( COUNTROWS ( Loans ), REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2022, 2023, 2024 } )
+			VAR _Seen = CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M, REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2022, 2023, 2024 } )
+			RETURN
+			    IF (
+			        _Seen >= 0.5 * _All,
+			        DIVIDE ( CALCULATE ( COUNTROWS ( Loans ), Loans[Months Observed] >= _M, Loans[Default Month] > 0, Loans[Default Month] <= _M, REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2022, 2023, 2024 } ) + 0, _Seen )
+			    )
+		formatString: 0.0%
+		displayFolder: 5 Price and risk
+		lineageTag: ac9b4dd7-08f5-5c4e-baf5-8cf18da37979
+
+	measure 'Caught by Score %' =
+			VAR _S = MAX ( Checked[Share] )
+			VAR _T = CALCULATETABLE ( SELECTCOLUMNS ( Loans, "@p", Loans[Score PD], "@d", Loans[Default 12M] ), REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2023, 2024 } )
+			VAR _Limit = PERCENTILEX.INC ( _T, [@p], 1 - _S )
+			RETURN
+			    IF ( _S = 0, 0, DIVIDE ( SUMX ( FILTER ( _T, [@p] >= _Limit ), [@d] ), SUMX ( _T, [@d] ) ) )
+		formatString: 0%
+		displayFolder: 5 Price and risk
+		lineageTag: 92132447-d45b-5659-a2fd-5dac29bc3c4f
+
+	measure 'Caught by Grade %' =
+			VAR _S = MAX ( Checked[Share] )
+			VAR _G = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( Grade[Grade ID] ), "@n", CALCULATE ( COUNTROWS ( Loans ) ), "@d", CALCULATE ( SUM ( Loans[Default 12M] ) ) ), REMOVEFILTERS ( 'Date' ), Loans[Start Year] IN { 2023, 2024 } )
+			VAR _N = SUMX ( _G, [@n] )
+			VAR _D = SUMX ( _G, [@d] )
+			RETURN
+			    DIVIDE (
+			        SUMX (
+			            _G,
+			            VAR _Id = Grade[Grade ID]
+			            VAR _Before = SUMX ( FILTER ( _G, Grade[Grade ID] > _Id ), [@n] )
+			            RETURN [@d] * MIN ( MAX ( DIVIDE ( _S * _N - _Before, [@n] ), 0 ), 1 )
+			        ),
+			        _D
+			    )
+		formatString: 0%
+		displayFolder: 5 Price and risk
+		lineageTag: 51aed7c4-9137-54ec-b1de-b1187e9bea66
+
+	measure 'Caught by Chance %' = MAX ( Checked[Share] )
+		formatString: 0%
+		displayFolder: 5 Price and risk
+		lineageTag: 05202f4d-07ec-5585-a299-ebb71a914094
+
+	measure Factor = SELECTEDVALUE ( 'Defaults Factor'[Defaults Factor], 2 )
+		formatString: 0.0
+		displayFolder: 6 Stress test
+		lineageTag: df2ba01c-53f4-5f69-ae6e-efa90a8b3c82
+
+	measure 'Loss Share Add' = SELECTEDVALUE ( 'Loss Share'[Order], 0 ) * 0.1
+		formatString: 0%
+		displayFolder: 6 Stress test
+		lineageTag: a55e4238-a5b5-543a-90be-e528d6ab738f
+
+	measure 'Income m' =
+			VAR _D = MAX ( 'Date'[Date] )
+			RETURN
+			    CALCULATE ( SUM ( Balances[Yearly Margin] ) - 0.008 * SUM ( Balances[Balance] ), 'Date'[Date] = _D ) / 1000000
+		formatString: #,0.0
+		displayFolder: 6 Stress test
+		lineageTag: 27b88020-b4db-5cd6-a7f6-fa5487964ea1
+
+	measure 'Stressed Loss m' =
+			VAR _D = MAX ( 'Date'[Date] )
+			VAR _All = SELECTEDVALUE ( Hit[Order], 0 ) = 0
+			VAR _Add = [Loss Share Add]
+			VAR _Factor = [Factor]
+			RETURN
+			    SUMX (
+			        VALUES ( Sector[Sector] ),
+			        VAR _F = IF ( _All || Sector[Sector] IN { "Construction", "Hospitality" }, _Factor, 1 )
+			        RETURN
+			            SUMX ( VALUES ( Security[Security] ), _F * MIN ( [LGD by Security] + _Add, 1 ) * CALCULATE ( SUM ( Balances[Balance x PD] ), 'Date'[Date] = _D ) )
+			    ) / 1000000
+		formatString: #,0.0
+		displayFolder: 6 Stress test
+		lineageTag: 138d4f9e-19ef-55b7-a020-2eaf67510e30
+
+	measure 'Result m' = [Income m] - [Stressed Loss m]
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 6 Stress test
+		lineageTag: 09736c6b-c3bf-5543-9a16-eaf8e4d47529
+
+	measure 'Loss by Factor m' =
+			VAR _D = MAX ( 'Date'[Date] )
+			VAR _All = SELECTEDVALUE ( Hit[Order], 0 ) = 0
+			VAR _Add = [Loss Share Add]
+			VAR _Factor = MAX ( Scale[Defaults Level] )
+			RETURN
+			    SUMX (
+			        VALUES ( Sector[Sector] ),
+			        VAR _F = IF ( _All || Sector[Sector] IN { "Construction", "Hospitality" }, _Factor, 1 )
+			        RETURN
+			            SUMX ( VALUES ( Security[Security] ), _F * MIN ( [LGD by Security] + _Add, 1 ) * CALCULATE ( SUM ( Balances[Balance x PD] ), 'Date'[Date] = _D ) )
+			    ) / 1000000
+		formatString: #,0.0
+		displayFolder: 6 Stress test
+		lineageTag: 1f77762e-47ba-5c40-8908-3360dc8ca56e
+
+	measure 'Result by Factor m' = [Income m] - [Loss by Factor m]
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 6 Stress test
+		lineageTag: fb5e3a0b-954c-565c-8027-32c1c620eff3
+
+	measure 'Chosen Scenario m' = IF ( ABS ( MAX ( Scale[Defaults Level] ) - [Factor] ) < 0.05, [Result by Factor m] )
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 6 Stress test
+		lineageTag: 64562e82-f556-58cf-bdde-19c3cce396b2
+
+	measure Zero = 0
+		formatString: 0
+		displayFolder: 6 Stress test
+		lineageTag: 50902c03-c987-50e8-a00d-256569075c10
+
+	measure 'Stress Amount m' =
+			VAR _S = SELECTEDVALUE ( 'Stress Step'[Step] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _S ), [Result m],
+			        _S = "Income", [Income m],
+			        VAR _L = CALCULATE ( [Stressed Loss m], KEEPFILTERS ( Sector[Sector] = _S ) ) RETURN IF ( _L > 0, - _L )
+			    )
+		formatString: #,0.0;−#,0.0;0.0
+		displayFolder: 6 Stress test
+		lineageTag: a227ed85-02df-5008-9f78-09a4a8522937
+
+	measure 'Income Used %' = DIVIDE ( [Stressed Loss m], [Income m] )
+		formatString: 0%
+		displayFolder: 6 Stress test
+		lineageTag: 97753f3d-e1cc-5d0c-9d38-259436946cf8
+
+	measure 'Income Gauge' =
+			VAR _U = [Income Used %]
+			VAR _A = MIN ( _U, 3 ) / 3 * PI ()
+			VAR _Nx = FORMAT ( 210 - 118 * COS ( _A ), "0" )
+			VAR _Ny = FORMAT ( 186 - 118 * SIN ( _A ), "0" )
+			VAR _V = FORMAT ( _U, "0%" )
+			VAR _C = IF ( _U > 1, "#E5484D", "#1E9E6A" )
+			VAR _T = IF ( _U > 1, "of the income is used up: a loss of EUR ", "of the income is used up: EUR " ) & FORMAT ( ABS ( [Result m] ), "#,0.0" ) & IF ( _U > 1, " million", " million left" )
+			VAR _Svg =
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='420' height='268' viewBox='0 0 420 268'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#14B8A6'/><stop offset='0.33' stop-color='#1E9E6A'/><stop offset='0.42' stop-color='#F2A33A'/><stop offset='0.7' stop-color='#EF5D78'/><stop offset='1' stop-color='#A3123A'/></linearGradient></defs><path d='M60,186 A150,150 0 0 1 360,186' fill='none' stroke='url(#g)' stroke-width='34' stroke-linecap='round'/><text x='113' y='34' font-family='Segoe UI, sans-serif' font-size='12' fill='#6B7280' text-anchor='middle'>100%</text><text x='307' y='34' font-family='Segoe UI, sans-serif' font-size='12' fill='#6B7280' text-anchor='middle'>200%</text><line x1='210' y1='186' x2='"
+			        & _Nx
+			        & "' y2='"
+			        & _Ny
+			        & "' stroke='#323232' stroke-width='5' stroke-linecap='round'/><circle cx='210' cy='186' r='11' fill='#323232'/><circle cx='210' cy='186' r='4' fill='#FFFFFF'/><text x='210' y='236' font-family='Segoe UI Semibold, Segoe UI, sans-serif' font-weight='600' font-size='30' fill='"
+			        & _C
+			        & "' text-anchor='middle'>"
+			        & _V
+			        & "</text><text x='210' y='260' font-family='Segoe UI, sans-serif' font-size='13' fill='#6B7280' text-anchor='middle'>"
+			        & _T
+			        & "</text></svg>"
+			RETURN
+			    "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( _Svg, "%", "%25" ), "#", "%23" )
+		displayFolder: 6 Stress test
+		lineageTag: da0df499-3245-520a-ad08-d9265adb4539
+		dataCategory: ImageUrl
+
+	measure 'Headline Book' =
+			VAR _Y = MAX ( 'Date'[Year] )
+			VAR _Low = TOPN ( 1, VALUES ( Sector[Sector] ), [Profit m], ASC )
+			RETURN
+			    "In " & _Y & " the bank earned EUR " & FORMAT ( [Margin m] - [Running Cost m], "0.0" ) & " million after running cost and lost EUR " & FORMAT ( [Losses m], "0.0" ) & " million: "
+			        & IF ( [Profit m] >= 0, "a profit of EUR ", "a loss of EUR " ) & FORMAT ( ABS ( [Profit m] ), "0.0" ) & " million. Weakest sector: " & CONCATENATEX ( _Low, Sector[Sector] ) & " (" & FORMAT ( MAXX ( _Low, [Profit m] ), "0.0;−0.0" ) & ")."
+		displayFolder: 7 Sentences
+		lineageTag: 16061ba0-d1a0-505f-baa9-c3ee9e6f6b61
+
+	measure 'Headline Price' =
+			VAR _Bad = COUNTROWS ( FILTER ( VALUES ( Loans[Score Band] ), [Margin Charged %] < [Cost of Risk %] ) ) + 0
+			VAR _Worst = CALCULATE ( [Cost of Risk %] - [Margin Charged %], Loans[Score Band No] = 10 )
+			RETURN
+			    "Loans of " & FORMAT ( MAX ( 'Date'[Year] ), "0" ) & ": the margin does not cover the risk in " & _Bad & " of 10 risk groups. The riskiest loans are " & FORMAT ( 100 * _Worst, "0.0" ) & " points too cheap."
+		displayFolder: 7 Sentences
+		lineageTag: 35cf5125-2b20-558a-bfb2-6127e554396b
+
+	measure 'Headline Stress' = "If defaults reach " & FORMAT ( [Factor], "0.0" ) & " times the expected level, losses rise to EUR " & FORMAT ( [Stressed Loss m], "0.0" ) & " million against an income of EUR " & FORMAT ( [Income m], "0.0" ) & " million. The year ends with EUR " & FORMAT ( [Result m], "0.0;−0.0;0.0" ) & " million."
+		displayFolder: 7 Sentences
+		lineageTag: c1268151-f302-598d-a2a4-311589eaaa5f
+
+	measure 'Cohort Title' = "Loans of " & FORMAT ( MAX ( 'Date'[Year] ), "0" ) & " against earlier loans"
+		displayFolder: 7 Sentences
+		lineageTag: 998c8960-bb29-57ff-8e09-12a89894b29c
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: b21aa7af-7f93-5dc4-b022-0f0f367f1a44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = {""}
+

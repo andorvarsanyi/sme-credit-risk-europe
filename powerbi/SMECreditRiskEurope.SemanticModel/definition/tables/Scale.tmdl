@@ -1,0 +1,18 @@
+table Scale
+	lineageTag: b63610a8-67e9-57c3-bafd-72269c3afe2d
+
+	column 'Defaults Level'
+		dataType: double
+		formatString: 0.0
+		lineageTag: a5a6cf77-a22a-5607-898f-57202c295fb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Defaults Level]
+
+		annotation SummarizationSetBy = User
+
+	partition Scale = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 1, 4, 0.1 ), "Defaults Level", [Value] )
+

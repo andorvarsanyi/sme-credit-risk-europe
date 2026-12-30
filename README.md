@@ -4,11 +4,13 @@
 
 Andor Varsanyi · MSc Banking and Finance · ZHAW School of Management and Law
 
+🌐 [See all my projects on my portfolio website](https://andorvarsanyi.github.io)
+
 **📊 [Open the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)** · **📄 [Read the report as PDF](reports/dashboard/dashboard.pdf)** (all pages, no software needed)
 
 SQL (CTEs, window functions, macros, `GROUPING SETS`) · star-schema modelling and data-quality testing · Power BI (DAX, Azure Maps, SVG measures, scenario slider) · Python (pandas, statsmodels, scikit-learn) · credit scoring · out-of-time testing · calibration · Monte Carlo simulation · Basel formula · pytest and GitHub Actions
 
-![Python](https://img.shields.io/badge/Python-statistics-blue) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-yellow) ![DAX](https://img.shields.io/badge/DAX-58%20measures-118DFF) ![Tests](https://img.shields.io/badge/tests-pytest-brightgreen) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey) [![Power BI dashboard](https://img.shields.io/badge/Power%20BI-Interactive%20dashboard-F2C811?logo=powerbi&logoColor=black)](POWER_BI_LINK)
+![Python](https://img.shields.io/badge/Python-statistics-blue) ![DuckDB](https://img.shields.io/badge/DuckDB-SQL-yellow) ![DAX](https://img.shields.io/badge/DAX-58%20measures-118DFF) ![Tests](https://img.shields.io/badge/tests-pytest-brightgreen) ![Data](https://img.shields.io/badge/data-synthetic-lightgrey) [![Power BI dashboard](https://img.shields.io/badge/Power%20BI-Interactive%20dashboard-F2C811?logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
 
 ### Quick access
 
@@ -24,7 +26,9 @@ SQL (CTEs, window functions, macros, `GROUPING SETS`) · star-schema modelling a
 
 > **The data is synthetic.** The lender, its clients and its figures are invented, and some patterns were [built in on purpose](data/README.md). The findings show the method, not a real company.
 
-[![Dashboard: loan book](reports/dashboard/1_loan_book.png)](reports/dashboard/dashboard.pdf)
+[![Dashboard: loan book](reports/dashboard/1_loan_book.png)](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
+
+<sub>Click the picture to open the live dashboard.</sub>
 
 ## The situation
 
@@ -212,7 +216,7 @@ RETURN
 
 ## Open the dashboard
 
-* **Online:** the [interactive dashboard](POWER_BI_LINK).
+* **Online:** the [interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9).
 * **Quickest:** the [PDF](reports/dashboard/dashboard.pdf).
 * **In Power BI Desktop (free):** download [`SMECreditRiskEurope.pbix`](powerbi/SMECreditRiskEurope.pbix). The data is included.
 * **As source code:** open [`SMECreditRiskEurope.pbip`](powerbi/SMECreditRiskEurope.pbip). Under *Transform data → Edit parameters*, set `DataFolder` to the full path of `data\model` on your computer, then refresh.

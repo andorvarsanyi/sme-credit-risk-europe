@@ -4,7 +4,7 @@
 
 Andor Varsanyi · MSc Banking and Finance · ZHAW School of Management and Law
 
-**📊 [Open the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiNTEzNWFkNGEtMzY5OC00YWE3LTljZWQtNjZmYTliYmFhZDM5IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)** · **📄 [Read the report as PDF](reports/dashboard/dashboard.pdf)** (all pages, no software needed)
+**📊 [Open the interactive Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)** · **📄 [Read the report as PDF](reports/dashboard/dashboard.pdf)** (all pages, no software needed)
 
 SQL (CTEs, window functions, macros, `GROUPING SETS`) · star-schema modelling and data-quality testing · Power BI (DAX, Azure Maps, SVG measures, scenario slider) · Python (pandas, statsmodels, scikit-learn) · credit scoring · out-of-time testing · calibration · Monte Carlo simulation · Basel formula · pytest and GitHub Actions
 
@@ -12,7 +12,7 @@ SQL (CTEs, window functions, macros, `GROUPING SETS`) · star-schema modelling a
 
 ### Quick access
 
-- 📊 **Interactive dashboard:** [open it online](https://app.powerbi.com/view?r=eyJrIjoiNTEzNWFkNGEtMzY5OC00YWE3LTljZWQtNjZmYTliYmFhZDM5IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
+- 📊 **Interactive dashboard:** [open it online](https://app.powerbi.com/view?r=eyJrIjoiNTNjODE3YzItYTFhYS00MDFmLTk2MDUtODNkMTAwNTg2YTI3IiwidCI6ImEyYjcwMWExLWE0OTUtNDM4Zi04MGQ4LWE3ZDZiMWJhNWE3YiJ9)
 - 📄 **PDF report:** [`reports/dashboard/dashboard.pdf`](reports/dashboard/dashboard.pdf)
 - 💾 **Power BI file:** [`powerbi/SMECreditRiskEurope.pbix`](powerbi/SMECreditRiskEurope.pbix) (data included) · [project files](powerbi/) as readable text
 - 🗄 **SQL pipeline:** [`sql/`](sql/): staging → [star schema](sql/02_model.sql) → [data-quality checks](sql/03_data_quality.sql) → [scorecard](src/credit/scorecard.py) → Power BI export
